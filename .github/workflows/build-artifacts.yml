@@ -1,0 +1,79 @@
+name: Build Arabic-watermark fix (.exe and .deb)
+
+# Builds WordCraft 0.20.1 with the Arabic (right-to-left) watermark fix and produces:
+#   * wordcraft_<version>-1_amd64.deb          (Debian/Ubuntu)
+#   * wordcraft-<version>-windows-x86_64.zip   (contains wordcraft.exe)
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  linux-deb:
+    name: Linux (.deb, glibc 2.35)
+    runs-on: ubuntu-22.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: System dependencies
+        run: |
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential cmake pkg-config \
+            libxkbcommon-dev libwayland-dev libx11-dev libx11-xcb-dev \
+            libxcursor-dev libxrandr-dev libxi-dev \
+            libfontconfig1-dev libfreetype-dev libvulkan-dev
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: linux-deb
+      - name: Build
+        run: cargo build --release --locked -p wordcraft -p wordcraft-cli
+      - name: Package .deb
+        run: |
+          mkdir -p dist
+          BIN_DIR="$PWD/target/release" OUT_DIR="$PWD/dist" bash make_deb.sh
+          ls -lh dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wordcraft-deb
+          path: dist/*.deb
+          if-no-files-found: error
+          retention-days: 14
+
+  windows-exe:
+    name: Windows (portable .zip)
+    runs-on: windows-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: windows-exe
+      - name: Build
+        run: cargo build --release --locked -p wordcraft -p wordcraft-cli
+      - name: Package .zip
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item target/release/wordcraft.exe dist/ -ErrorAction Stop
+          if (Test-Path target/release/wordcraft-cli.exe) { Copy-Item target/release/wordcraft-cli.exe dist/ }
+          "WordCraft 0.20.1 - portable Windows build with the Arabic watermark fix.`nRun wordcraft.exe (no install needed). SmartScreen: More info -> Run anyway." |
+            Out-File -Encoding utf8 dist/README.txt
+          $v = (Select-String -Path Cargo.toml -Pattern '^version = "([^"]+)"' | Select-Object -First 1).Matches.Groups[1].Value
+          Compress-Archive -Path dist/wordcraft.exe, dist/README.txt -DestinationPath "dist/wordcraft-$v-windows-x86_64.zip"
+          Get-ChildItem dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wordcraft-exe
+          path: dist/*.zip
+          if-no-files-found: error
+          retention-days: 14
