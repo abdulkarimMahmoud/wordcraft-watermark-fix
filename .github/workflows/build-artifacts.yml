@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-22.04
     timeout-minutes: 180
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: System dependencies
         run: |
           sudo apt-get -o Acquire::Retries=3 update
@@ -41,7 +41,7 @@ jobs:
           mkdir -p dist
           BIN_DIR="$PWD/target/release" OUT_DIR="$PWD/dist" bash make_deb.sh
           ls -lh dist
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: wordcraft-deb
           path: dist/*.deb
@@ -53,7 +53,7 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 180
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
@@ -71,7 +71,7 @@ jobs:
           $v = (Select-String -Path Cargo.toml -Pattern '^version = "([^"]+)"' | Select-Object -First 1).Matches.Groups[1].Value
           Compress-Archive -Path dist/wordcraft.exe, dist/README.txt -DestinationPath "dist/wordcraft-$v-windows-x86_64.zip"
           Get-ChildItem dist
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: wordcraft-exe
           path: dist/*.zip
