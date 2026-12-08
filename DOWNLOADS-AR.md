@@ -15,7 +15,8 @@
 |---|---|---|---|
 | `wordcraft_0.20.1-2_amd64.deb` | ديبيان/أوبونتو (مع `wordcraft-cli`) | 66 MB | [تحميل](https://github.com/abdulkarimMahmoud/wordcraft-watermark-fix/releases/latest/download/wordcraft_0.20.1-2_amd64.deb) |
 | `wordcraft_0.20.1-2_amd64_no-cli.deb` | ديبيان/أوبونتو (بلا CLI، أخف) | 43.7 MB | [تحميل](https://github.com/abdulkarimMahmoud/wordcraft-watermark-fix/releases/latest/download/wordcraft_0.20.1-2_amd64_no-cli.deb) |
-| `wordcraft-0.20.1-windows-x86_64-ar.zip` | ويندوز 64-بت | 77.5 MB | [تحميل](https://github.com/abdulkarimMahmoud/wordcraft-watermark-fix/releases/latest/download/wordcraft-0.20.1-windows-x86_64-ar.zip) |
+| `wordcraft-0.20.1-windows-x64.msi` | ويندوز 64-بت — **مثبّت MSI** | 77.7 MB | [تحميل](https://github.com/abdulkarimMahmoud/wordcraft-watermark-fix/releases/latest/download/wordcraft-0.20.1-windows-x64.msi) |
+| `wordcraft-0.20.1-windows-x86_64-ar.zip` | ويندوز 64-بت — نسخة محمولة (ZIP) | 77.5 MB | [تحميل](https://github.com/abdulkarimMahmoud/wordcraft-watermark-fix/releases/latest/download/wordcraft-0.20.1-windows-x86_64-ar.zip) |
 
 ### النسخة السابقة (واجهة إنجليزية، العلامة المائية مُصلحة)
 
@@ -41,6 +42,13 @@ sudo apt install fonts-noto-core
 1. فك ضغط الملف.
 2. شغّل `wordcraft.exe` (لا يحتاج تثبيت).
 3. إن ظهر SmartScreen: **More info → Run anyway**.
+
+**مثبّت MSI (ويندوز)**
+
+1. شغّل `wordcraft-0.20.1-windows-x64.msi` (نقرة مزدوجة).
+2. المثبّت ثنائي النطاق: **«أنت فقط»** (بلا صلاحيات مدير، إلى `%LOCALAPPDATA%\Programs\ArtCraft\WordCraft`) أو **«كل مستخدمي الجهاز»** (إلى `Program Files\ArtCraft\WordCraft`).
+3. يُسجّل ارتباطات الملفات و«فتح باستخدام» في Explorer، ويضيف اختصارًا في قائمة ابدأ، ويوفّر خيار «Launch WordCraft» بعد التثبيت.
+4. للتثبيت الصامت: `msiexec /i wordcraft-0.20.1-windows-x64.msi /qn`.
 
 ## كيف تظهر الواجهة بالعربية؟
 
