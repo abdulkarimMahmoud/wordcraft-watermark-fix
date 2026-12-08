@@ -107,3 +107,55 @@ jobs:
           path: dist/*.zip
           if-no-files-found: error
           retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wordcraft-exe-ar
+          path: dist/*.zip
+          if-no-files-found: error
+          retention-days: 14
+
+  windows-msi:
+    name: Windows (.msi installer, Arabic UI)
+    runs-on: windows-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: windows-msi
+      - name: Interface catalogs (craft-i18n)
+        shell: bash
+        run: |
+          set -euo pipefail
+          rev="$(tr -d '[:space:]' < craft-i18n.rev)"
+          git clone -q --filter=blob:none --no-checkout https://github.com/storytold/craft-i18n.git craft-i18n
+          git -C craft-i18n checkout -q "$rev"
+          dir="$PWD/craft-i18n"
+          command -v cygpath >/dev/null && dir="$(cygpath -w "$PWD/craft-i18n")"
+          [ -f "$PWD/craft-i18n/locales/ar/wordcraft.tsv" ] || { echo "::error::Arabic catalog missing at $rev"; exit 1; }
+          echo "CRAFT_I18N_DIR=$dir" >> "$GITHUB_ENV"
+          echo "CRAFT_I18N_REQUIRED=1" >> "$GITHUB_ENV"
+      - name: Install WiX Toolset 5
+        shell: pwsh
+        run: |
+          $version = '5.0.2'
+          dotnet tool install --global wix --version $version
+          wix extension add -g "WixToolset.UI.wixext/$version" "WixToolset.Util.wixext/$version"
+          wix --version
+      - name: Build MSI and portable zip (packaging/windows/package.ps1)
+        shell: pwsh
+        run: ./packaging/windows/package.ps1 -Arch x64
+      - name: Show what was produced
+        shell: pwsh
+        run: Get-ChildItem dist/release | Format-Table Name, Length
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wordcraft-msi
+          path: |
+            dist/release/*.msi
+            dist/release/*.zip
+          if-no-files-found: error
+          retention-days: 14
