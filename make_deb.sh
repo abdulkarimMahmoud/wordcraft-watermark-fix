@@ -4,7 +4,9 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$ROOT"
-VERSION="$(awk '/^\[workspace.package\]/{p=1;next} p&&/^version/{gsub(/[" ]/,"",$3);print $3;exit}' Cargo.toml)"
+VERSION="${VERSION:-$(awk '/^\[workspace.package\]/{p=1;next} p&&/^version/{gsub(/[" ]/,"",$3);print $3;exit}' Cargo.toml)}"
+# Debian revision: bump it (REV=2) so `apt install` upgrades an earlier build of the same version.
+REV="${REV:-1}"
 APP_ID=ai.storyteller.wordcraft
 BIN="${BIN_DIR:-target/debug}"
 OUT="${OUT_DIR:-/home/user}"
@@ -33,7 +35,7 @@ INSTALLED_KB=$(du -sk "$STAGE/usr" | cut -f1)
 
 cat > "$STAGE/DEBIAN/control" <<EOF
 Package: wordcraft
-Version: $VERSION-1
+Version: $VERSION-$REV
 Section: graphics
 Priority: optional
 Architecture: amd64
@@ -57,5 +59,5 @@ install -m755 packaging/linux/postinst.sh "$STAGE/DEBIAN/postinst"
 install -m755 packaging/linux/postinst.sh "$STAGE/DEBIAN/postrm"
 
 mkdir -p "$OUT"
-dpkg-deb --root-owner-group -Zxz --build "$STAGE" "$OUT/wordcraft_${VERSION}-1_amd64.deb"
-echo "wrote $OUT/wordcraft_${VERSION}-1_amd64.deb"
+dpkg-deb --root-owner-group -Zxz --build "$STAGE" "$OUT/wordcraft_${VERSION}-${REV}_amd64.deb"
+echo "wrote $OUT/wordcraft_${VERSION}-${REV}_amd64.deb"
