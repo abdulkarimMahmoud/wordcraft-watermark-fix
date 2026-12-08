@@ -1,14 +1,15 @@
 <div dir="rtl">
 
-> **تحميل مباشر:**
-> [wordcraft_0.20.1-1_amd64.deb](https://github.com/abdulkarimMahmoud/wordcraft-watermark-fix/releases/latest/download/wordcraft_0.20.1-1_amd64.deb) ·
-> [wordcraft_0.20.1-1_amd64_no-cli.deb](https://github.com/abdulkarimMahmoud/wordcraft-watermark-fix/releases/latest/download/wordcraft_0.20.1-1_amd64_no-cli.deb) ·
-> [wordcraft-0.20.1-windows-x86_64.zip](https://github.com/abdulkarimMahmoud/wordcraft-watermark-fix/releases/latest/download/wordcraft-0.20.1-windows-x86_64.zip)
+> **تحميل مباشر (الحزمة المعرَّبة: واجهة عربية يمين-إلى-يسار + إصلاح العلامة المائية):**
+> [wordcraft_0.20.1-2_amd64.deb](https://github.com/abdulkarimMahmoud/wordcraft-watermark-fix/releases/latest/download/wordcraft_0.20.1-2_amd64.deb) ·
+> [wordcraft_0.20.1-2_amd64_no-cli.deb](https://github.com/abdulkarimMahmoud/wordcraft-watermark-fix/releases/latest/download/wordcraft_0.20.1-2_amd64_no-cli.deb) ·
+> [wordcraft-0.20.1-windows-x86_64-ar.zip](https://github.com/abdulkarimMahmoud/wordcraft-watermark-fix/releases/latest/download/wordcraft-0.20.1-windows-x86_64-ar.zip)
 >
-> هذه النسخة تصلح ظهور العلامة المائية العربية حروفًا مقطّعة أو مربّعات فارغة (tofu). التفاصيل وخُطوات التثبيت في [DOWNLOADS-AR.md](DOWNLOADS-AR.md).
+> النسخة السابقة (واجهة إنجليزية): [deb](https://github.com/abdulkarimMahmoud/wordcraft-watermark-fix/releases/latest/download/wordcraft_0.20.1-1_amd64.deb) · [zip](https://github.com/abdulkarimMahmoud/wordcraft-watermark-fix/releases/latest/download/wordcraft-0.20.1-windows-x86_64.zip)
+>
+> التفاصيل وخطوات التثبيت في [DOWNLOADS-AR.md](DOWNLOADS-AR.md).
 
 </div>
-
 <p align="center">
   <a href="https://getartcraft.com/">
     <picture>
