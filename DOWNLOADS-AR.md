@@ -18,6 +18,8 @@
 | `wordcraft-0.20.1-windows-x64.msi` | ويندوز 64-بت — **مثبّت MSI** | 77.7 MB | [تحميل](https://github.com/abdulkarimMahmoud/wordcraft-watermark-fix/releases/latest/download/wordcraft-0.20.1-windows-x64.msi) |
 | `wordcraft-0.20.1-windows-x86_64-ar.zip` | ويندوز 64-بت — نسخة محمولة (ZIP) | 77.5 MB | [تحميل](https://github.com/abdulkarimMahmoud/wordcraft-watermark-fix/releases/latest/download/wordcraft-0.20.1-windows-x86_64-ar.zip) |
 
+| `wordcraft-0.20.1-all-platforms.zip` | **حزمة واحدة: deb + msi + exe** | 208 MB | [تحميل](https://github.com/abdulkarimMahmoud/wordcraft-watermark-fix/releases/latest/download/wordcraft-0.20.1-all-platforms.zip) |
+
 ### النسخة السابقة (واجهة إنجليزية، العلامة المائية مُصلحة)
 
 | الملف | الحجم | الرابط |
