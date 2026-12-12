@@ -205,7 +205,9 @@ impl Default for Prefs {
             nav_collapsed: Default::default(),
             show_discord: true,
             author: None,
-            language: i18n::AUTO.into(),
+            // This build is for Arabic speakers: a fresh install opens in Arabic (right to left).
+            // `auto` still follows the system language if the reader picks it in Options.
+            language: "ar".into(),
             editing: wordcraft_engine::Prefs::default(),
             read_aloud_rate: 1.0,
             read_aloud_skip_citations: true,

@@ -1,6 +1,6 @@
 name: Build Arabic-watermark fix (.exe and .deb)
 
-# Builds WordCraft 0.20.3 with:
+# Builds WordCraft 0.20.4 with:
 #   * the Arabic (right-to-left) watermark fix, and
 #   * the craft-i18n interface catalogs embedded (Arabic UI: العربية, plus the other
 #     30 languages), cloned at the SHA pinned in craft-i18n.rev.
@@ -96,7 +96,7 @@ jobs:
           New-Item -ItemType Directory -Force dist | Out-Null
           Copy-Item target/release/wordcraft.exe dist/ -ErrorAction Stop
           if (Test-Path target/release/wordcraft-cli.exe) { Copy-Item target/release/wordcraft-cli.exe dist/ }
-          "WordCraft 0.20.3 - portable Windows build: Arabic watermark fix + Arabic interface (العربية).`nRun wordcraft.exe (no install needed). SmartScreen: More info -> Run anyway.`nThe interface follows the Windows display language; File > Options > Interface language picks one by hand." |
+          "WordCraft 0.20.4 - portable Windows build: Arabic watermark fix + Arabic interface (العربية).`nRun wordcraft.exe (no install needed). SmartScreen: More info -> Run anyway.`nThe interface follows the Windows display language; File > Options > Interface language picks one by hand." |
             Out-File -Encoding utf8 dist/README.txt
           $v = (Select-String -Path Cargo.toml -Pattern '^version = "([^"]+)"' | Select-Object -First 1).Matches.Groups[1].Value
           Compress-Archive -Path dist/wordcraft.exe, dist/README.txt -DestinationPath "dist/wordcraft-$v-windows-x86_64-ar.zip"
